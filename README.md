@@ -51,6 +51,7 @@ O SmartBuild AI conta com oito agentes especializados:
 | n8n | Automação e integração dos agentes. |
 | LM Studio | Execução local dos modelos de linguagem. |
 | Gemma 3 4B Instruct | Modelo de IA utilizado nos testes. |
+| Ollama | Modelo de IA utilizado nos testes. |
 | Node.js | Ambiente de execução do n8n. |
 | Git | Controle de versão. |
 | GitHub | Versionamento e documentação do projeto. |
@@ -95,13 +96,13 @@ smartbuild-agents/
 │
 ├── agents/
 │   ├── agent-01-orchestrator/
-│   ├── agent-02-architect/
+│   ├── Agente_02 - Arquiteto-Chefe/
 │   ├── agent-03-structural-engineer/
-│   ├── agent-04-interior-designer/
+│   ├── Agente-04-Designer-de-Interiores/
 │   ├── agent-05-sustainability/
-│   ├── agent-06-budget-analyst/
-│   ├── agent-07-urban-analyst/
-│   └── agent-08-presenter/
+│   ├── Agente_06_Orçamentista/
+│   ├── Agente_07_Analista_de_viabilidade_urbana/
+│   └── Agente _08_Agente_de_Apresentações/
 │
 ├── docs/
 │
@@ -178,9 +179,9 @@ cd smartbuild-agents
 | Definição da proposta | Concluída |
 | Definição dos agentes | Concluída |
 | Configuração inicial do ambiente | Concluída |
-| Desenvolvimento dos agentes | Em andamento |
-| Testes individuais | Em andamento |
-| Documentação | Em andamento |
+| Desenvolvimento dos agentes | Concluída |
+| Testes individuais | Concluída |
+| Documentação | Concluída |
 | Integração entre agentes | Em desenvolvimento |
 | Testes de comunicação distribuída | Pendente |
 | Validação do sistema completo | Pendente |
