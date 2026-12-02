@@ -1,0 +1,16 @@
+{
+  "status": "ok",
+  "projeto_id": "DEMO001",
+  "resposta": "Capa: Centro Comunitário Conecta Verde",
+  "slides": [
+    {
+      "numero": 1,
+      "titulo": "Centro Comunitário Conecta Verde",
+      "conteudo": "Apresentação institucional",
+      "sugestao_visual": "Imagem autorizada do projeto, se disponível",
+      "roteiro": "Apresentar o empreendimento e o objetivo da reunião."
+    }
+  ],
+  "dados_pendentes": [],
+  "alteracoes_memoria": {}
+}

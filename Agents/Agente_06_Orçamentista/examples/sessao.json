@@ -1,0 +1,12 @@
+{
+  "session_id": "wanda_001",
+  "agente": "Wanda",
+  "apresentado": true,
+  "projeto_id": "PRJ001",
+  "projeto_ativo": "Centro Comunitário Conecta Verde",
+  "limite_orcamentario": null,
+  "dados_confirmados": [],
+  "dados_pendentes": [],
+  "historico": "",
+  "etapa_atual": "Levantamento de custos"
+}
