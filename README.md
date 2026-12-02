@@ -96,13 +96,13 @@ smartbuild-agents/
 │
 ├── agents/
 │   ├── agent-01-orchestrator/
-│   ├── Agente_02 - Arquiteto-Chefe/
-│   ├── agent-03-structural-engineer/
+│   ├── Agente_02-Arquiteto-Chefe/
+│   ├── Agente_03_Engenheiro-Estrutural/
 │   ├── Agente-04-Designer-de-Interiores/
-│   ├── agent-05-sustainability/
+│   ├── Agente_05_Especialista_em_Sustentabilidade/
 │   ├── Agente_06_Orçamentista/
 │   ├── Agente_07_Analista_de_viabilidade_urbana/
-│   └── Agente _08_Agente_de_Apresentações/
+│   └── Agente_08_Agente_de_Apresentações/
 │
 ├── docs/
 │
