@@ -39,8 +39,8 @@ O SmartBuild AI conta com oito agentes especializados:
 | 02 | Arquiteto-Chefe | Planejamento arquitetônico e organização dos espaços. |
 | 03 | Engenheiro Estrutural | Análise e soluções estruturais. |
 | 04 | Mayra — Designer de Interiores | Conforto, estética, mobiliário e organização interna. |
-| 05 | Especialista em Sustentabilidade | Soluções ambientais e sustentáveis. |
-| 06 | Orçamentista | Estimativa e controle de custos. |
+| 05 | Ultron — Especialista em Sustentabilidade | Soluções ambientais e sustentáveis. |
+| 06 | Wanda — Orçamentista | Estimativa e controle de custos. |
 | 07 | Analista de Viabilidade Urbana | Análise do terreno e contexto urbano. |
 | 08 | Agente de Apresentação | Organização e apresentação dos resultados. |
 
