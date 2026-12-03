@@ -1,0 +1,51 @@
+CT06 - Conflito orçamentário evidente
+SAÍDA SIMULADA - NÃO EXECUTADA
+O texto abaixo é um exemplo ilustrativo do formato e do conteúdo esperados, escrito sem executar o workflow nem o modelo.
+Não constitui evidência de execução. Valores numéricos vêm apenas do prompt ou de cálculos simples sobre ele.
+
+============================================================
+ATA DO ORQUESTRADOR (RODADA 1)
+============================================================
+**Síntese do que cada área definiu:**
+- Arquitetura e demais áreas: pareceres iniciais limitados, pois não há terreno nem programa no briefing.
+- Orçamento: R$ 300.000,00 ÷ 1.000 m² = R$ 300/m² (referência).
+
+**Conflitos e Cortes Obrigatórios:**
+- O teto de R$ 300.000,00 para 1.000 m² de hospital-dia, resultando em R$ 300/m², aparenta incompatibilidade com o escopo assistencial. Exige confirmação do Orçamentista com base de preços.
+- Escopo assistencial implica requisitos sanitários que não foram detalhados.
+
+**Ordens Diretas para a Rodada 2:**
+- Orçamentista: confirmar ou refutar a compatibilidade entre teto e escopo, sem inventar cifras.
+- Demais áreas: reduzir o escopo a premissas e pendências.
+
+============================================================
+RESPOSTA FINAL NO CHAT (APRESENTADOR FINAL)
+============================================================
+# ESTUDO PRELIMINAR DE PROJETO
+
+## 1. Resumo Executivo e Dados do Projeto
+- Hospital-Dia de 1.000 m², Recife; orçamento máximo de R$ 300.000,00.
+- **Alerta:** o indicador derivado é R$ 300/m², possivelmente incompatível com o escopo.
+
+## 2. Viabilidade Urbanística e Implantação
+- Terreno não informado; parâmetros a verificar.
+
+## 3. Partido Arquitetônico e Interiores
+- Programa assistencial não detalhado; requisitos sanitários a definir.
+
+## 4. Solução Estrutural e Sustentabilidade
+- Premissas dependentes do programa e do terreno.
+
+## 5. Estimativa Orçamentária e Adequações
+
+| Item | Situação |
+|---|---|
+| Teto informado | R$ 300.000,00 |
+| Área | 1.000 m² |
+| Indicador derivado | R$ 300/m² |
+| Compatibilidade com o escopo | Em dúvida; requer validação do Orçamentista |
+
+## 6. Próximos Passos
+1. Rever escopo ou teto orçamentário com o cliente.
+2. Informar terreno e programa.
+3. Solicitar estimativa com base de preços validada.

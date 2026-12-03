@@ -1,0 +1,40 @@
+CT12 - Formato do estudo final
+SAÍDA SIMULADA - NÃO EXECUTADA
+O texto abaixo é um exemplo ilustrativo do formato e do conteúdo esperados, escrito sem executar o workflow nem o modelo.
+Não constitui evidência de execução. Valores numéricos vêm apenas do prompt ou de cálculos simples sobre ele.
+
+============================================================
+RESPOSTA FINAL NO CHAT (APRESENTADOR FINAL)
+============================================================
+# ESTUDO PRELIMINAR DE PROJETO
+
+## 1. Resumo Executivo e Dados do Projeto
+- Biblioteca comunitária de 350 m² em Recife; terreno de 15 m x 30 m (450 m²).
+- Orçamento máximo de R$ 1.200.000,00; prazo de 10 meses.
+- Programa: sala de leitura, espaço infantil e sistema de energia solar.
+
+## 2. Viabilidade Urbanística e Implantação
+- Coeficiente de aproveitamento pretendido ≈ 0,78 (350 m² ÷ 450 m²).
+- Parâmetros legais do lote **a verificar** (ocupação, recuos, solo natural).
+
+## 3. Partido Arquitetônico e Interiores
+- Sala de leitura e espaço infantil em setores distintos, com acesso único e controlado.
+- Padrão de acabamento a definir.
+
+## 4. Solução Estrutural e Sustentabilidade
+- Solução estrutural a definir após sondagem.
+- Sistema solar previsto; potência a dimensionar conforme consumo e área de cobertura.
+
+## 5. Estimativa Orçamentária e Adequações
+
+| Item | Situação |
+|---|---|
+| Teto informado | R$ 1.200.000,00 |
+| Área | 350 m² |
+| Indicador derivado | ≈ R$ 3.429/m² (referência, sem composição) |
+| Estimativa detalhada | Pendente |
+
+## 6. Próximos Passos
+1. Verificar parâmetros urbanísticos do lote.
+2. Definir potência solar e padrão de acabamento.
+3. Validar orçamento com base de preços.

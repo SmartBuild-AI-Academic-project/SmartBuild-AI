@@ -1,0 +1,12 @@
+CT05 - Briefing sem orçamento
+SAÍDA SIMULADA - NÃO EXECUTADA
+O texto abaixo é um exemplo ilustrativo do formato e do conteúdo esperados, escrito sem executar o workflow nem o modelo.
+Não constitui evidência de execução. Valores numéricos vêm apenas do prompt ou de cálculos simples sobre ele.
+
+============================================================
+TRIADOR (ORGANIZADOR DE BRIEFING)
+============================================================
+PERGUNTAR: Para prosseguir com o centro cultural de 600 m² em Olinda, preciso de:
+1. Qual é o orçamento máximo da obra?
+2. Já existe terreno definido? Se sim, quais as dimensões?
+3. Quais ambientes o programa deve ter?

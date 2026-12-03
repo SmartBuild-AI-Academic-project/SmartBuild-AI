@@ -1,0 +1,14 @@
+PROMPT: Contrato da Rodada 1 enviado aos 6 especialistas
+NÓ: Edit Fields Rodada 1 (Set)
+CAMPOS: project_id, rodada, objetivo_tarefa, contexto_e_restricoes, pareceres_anteriores
+------------------------------------------------------------
+rodada: 1
+
+objetivo_tarefa:
+RODADA 1 — Elabore o parecer técnico inicial da sua especialidade (máximo 250 palavras, objetivo e com números claros).
+
+contexto_e_restricoes:
+(texto de saída do Triador)
+
+pareceres_anteriores:
+Rodada 1: análise inicial independente.

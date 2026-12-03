@@ -1,0 +1,21 @@
+Preciso desenvolver o projeto Centro Comunitário Conecta Verde, localizado em Recife/PE.
+
+O empreendimento deverá possuir:
+
+- Área construída de 1.200 m²;
+- Salas de capacitação profissional;
+- Auditório;
+- Espaço de convivência;
+- Jardim comunitário;
+- Sistema de energia solar;
+- Sistema de reaproveitamento de água;
+- Orçamento máximo de R$ 4.500.000,00;
+- Prazo previsto de 12 meses.
+
+Coordene os agentes especializados do SmartBuild AI para desenvolver uma proposta integrada.
+
+Distribua as responsabilidades, estabeleça a ordem de execução das tarefas, identifique possíveis riscos e informações pendentes.
+
+Ao final, consolide os resultados disponíveis e encaminhe as informações ao Vision para elaboração de uma apresentação ao cliente.
+
+Não invente informações nem simule resultados de agentes que não foram acionados.

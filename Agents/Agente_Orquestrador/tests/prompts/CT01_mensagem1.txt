@@ -1,0 +1,26 @@
+Quero desenvolver o projeto completo de um Centro de Diagnóstico por Imagem e Hospital-Dia (Instituto Saúde Diagnóstica) no bairro da Ilha do Leite, em Recife-PE. Seguem todas as especificações definidas:
+
+    Terreno e Localização:
+
+    Lote urbano plano medindo 22 m x 35 m (770 m²), localizado no polo médico da Ilha do Leite, Recife-PE (verificar parâmetros urbanísticos da Lei de Uso e Ocupação do Solo de Recife: coeficiente de aproveitamento, taxa de ocupação, solo natural mínimo, recuos obrigatórios e número de vagas exigidas para estabelecimentos assistenciais de saúde).
+    Testada principal voltada para o Leste.
+
+    Programa de Necessidades e Área:
+
+    Área construída total pretendida: 920 m² distribuídos em pavimento térreo + 2 pavimentos superiores + cobertura técnica.
+    Térreo: recepção central com triagem digital, sala de espera para 35 pacientes, setor de exames de imagem pesada (1 sala de Ressonância Magnética 1.5T com gaiola de Faraday e tubo de quench, 1 sala de Tomografia Computadorizada com blindagem baritada e 2 salas de Ultrassonografia), além de 10 vagas de estacionamento (incluindo 2 vagas PCD e área coberta para embarque/desembarque de ambulância).
+    1º Pavimento: setor de análises clínicas (4 boxes de coleta), 4 consultórios médicos multidisciplinares, farmácia satélite, copa/vestiários de colaboradores e sanitários acessíveis (PCD).
+    2º Pavimento (Hospital-Dia): 2 salas de pequenos procedimentos/endoscopia, sala de recuperação pós-anestésica (RPA) com 4 leitos, posto de enfermagem, central de material esterilizado (CME) simplificada, sala de utilidades/expurgo e 2 elevadores (1 social e 1 maca/serviço).
+
+    Requisitos Estruturais, Interiores e Sustentabilidade:
+
+    Estrutura: concreto armado com lajes reforçadas no térreo para suportar o peso concentrado do equipamento de Ressonância Magnética (aprox. 4,5 toneladas) e isolamento antivibração, além de vãos livres modulados de 7,5 metros para flexibilidade de layout clínico.
+    Interiores: atendimento integral às normas sanitárias da ANVISA (RDC 50) — pisos monolíticos vinílicos ou epóxi com rodapé hospitalar arredondado, pinturas laváveis antimicrobianas, iluminação humanizada sem ofuscamento nas salas de exames/RPA e isolamento acústico reforçado nos consultórios e sala de ressonância.
+    Sustentabilidade: usina solar fotovoltaica na cobertura (65 kWp) integrada a sistema de gerador de emergência/nobreak hospitalar para equipamentos críticos, sistema de climatização VRF de alta eficiência com renovação de ar filtrada (filtros HEPA no Hospital-Dia), captação de água pluvial para irrigação/limpeza externa e brises arquitetônicos na fachada oeste.
+
+    Restrições de Custo e Prazo:
+
+    Orçamento teto máximo da obra: R$ 3.600.000,00 (incluindo blindagens radiológicas e magnética, elevador de maca, climatização hospitalar com filtragem, gerador de emergência e usina solar).
+    Prazo máximo desejado para entrega: 14 meses.
+
+Por favor, coordene todos os especialistas para elaborar o estudo preliminar integrado e apontar eventuais conflitos urbanísticos, sanitários, estruturais ou orçamentários antes da aprovação final.

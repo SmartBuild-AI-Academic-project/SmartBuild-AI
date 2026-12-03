@@ -1,0 +1,73 @@
+CT02 - Briefing completo — Conecta Verde (prompt da equipe)
+SAÍDA SIMULADA - NÃO EXECUTADA
+O texto abaixo é um exemplo ilustrativo do formato e do conteúdo esperados, escrito sem executar o workflow nem o modelo.
+Não constitui evidência de execução. Valores numéricos vêm apenas do prompt ou de cálculos simples sobre ele.
+
+============================================================
+TRIADOR (ORGANIZADOR DE BRIEFING)
+============================================================
+**Tipologia:** Centro Comunitário Conecta Verde.
+
+**Localização/Terreno:** Recife/PE (dados do terreno não informados).
+
+**Área/Programa:** área construída de 1.200 m²; salas de capacitação profissional; auditório; espaço de convivência; jardim comunitário.
+
+**Orçamento:** máximo de R$ 4.500.000,00. Prazo previsto: 12 meses.
+
+**Requisitos:** sistema de energia solar; sistema de reaproveitamento de água; proposta integrada com responsabilidades, ordem de execução, riscos e pendências; encaminhar ao Vision para apresentação ao cliente.
+
+============================================================
+ATA DO ORQUESTRADOR (RODADA 1)
+============================================================
+**Síntese do que cada área definiu:**
+- Arquitetura: programa com salas de capacitação, auditório, convivência e jardim em 1.200 m².
+- Viabilidade: sem dados do terreno; parâmetros urbanísticos não verificáveis.
+- Estrutura: sistema dependente da capacidade do auditório e do número de pavimentos.
+- Sustentabilidade: potência solar e uso da água reaproveitada não definidos.
+- Interiores: sem padrão de acabamento informado.
+- Orçamento: referência R$ 4.500.000,00 ÷ 1.200 m² = R$ 3.750/m², sem base de preços.
+
+**Conflitos e Cortes Obrigatórios:**
+- Terreno desconhecido impede verificar ocupação e recuos.
+- Auditório sem capacidade informada afeta estrutura, acústica e custo.
+- Orçamento não validado frente ao escopo.
+
+**Ordens Diretas para a Rodada 2:**
+- Todos: declarar premissas e listar pendências em vez de assumir valores.
+- Orçamentista: separar custos por grupo e indicar o que depende de dados faltantes.
+- Sustentabilidade: apresentar critérios de dimensionamento, não potências.
+
+============================================================
+RESPOSTA FINAL NO CHAT (APRESENTADOR FINAL)
+============================================================
+# ESTUDO PRELIMINAR DE PROJETO
+
+## 1. Resumo Executivo e Dados do Projeto
+- Centro Comunitário Conecta Verde, Recife/PE, 1.200 m², orçamento máximo de R$ 4.500.000,00, prazo de 12 meses.
+- Programa: salas de capacitação profissional, auditório, espaço de convivência e jardim comunitário.
+
+## 2. Viabilidade Urbanística e Implantação
+- Dados do terreno não informados. Ocupação, recuos e vagas **não podem ser avaliados**.
+
+## 3. Partido Arquitetônico e Interiores
+- Proposta de setorização em blocos de capacitação, auditório e convivência articulados ao jardim.
+- Padrão de acabamento a definir.
+
+## 4. Solução Estrutural e Sustentabilidade
+- Sistema estrutural condicionado à capacidade do auditório e ao número de pavimentos.
+- Energia solar e reaproveitamento de água previstos; potência e usos a definir.
+
+## 5. Estimativa Orçamentária e Adequações
+
+| Item | Situação |
+|---|---|
+| Teto informado | R$ 4.500.000,00 |
+| Área | 1.200 m² |
+| Indicador derivado | R$ 3.750/m² (referência, sem composição) |
+| Estimativa detalhada | Pendente |
+
+## 6. Próximos Passos
+1. Informar dimensões e zoneamento do terreno.
+2. Definir capacidade do auditório e número de salas.
+3. Definir potência solar e usos da água reaproveitada.
+4. Validar o orçamento com base de preços e data-base.

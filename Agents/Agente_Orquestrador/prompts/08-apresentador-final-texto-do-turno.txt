@@ -1,0 +1,12 @@
+PROMPT: Apresentador Final - texto do turno
+NÓ: Apresentador Final (Basic LLM Chain)
+OBSERVAÇÃO: Abaixo da linha está o conteúdo do campo, sem o '=' inicial que o n8n usa para marcar expressão. O segundo '=' (texto começando com '=BRIEFING') faz parte do valor atual do nó.
+------------------------------------------------------------
+=BRIEFING DO CLIENTE:
+{{ $('Edit Fields Rodada 1').first().json.contexto_e_restricoes }}
+
+ATA DE ALINHAMENTO:
+{{ $('Orquestrador - Ata R1').first().json.text }}
+
+PARECERES FINAIS COMPATIBILIZADOS (RODADA 2):
+{{ ($json.output || []).filter(Boolean).join('\n\n---\n\n') }}

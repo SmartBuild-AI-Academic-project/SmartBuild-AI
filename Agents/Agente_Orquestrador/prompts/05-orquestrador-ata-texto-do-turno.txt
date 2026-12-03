@@ -1,0 +1,9 @@
+PROMPT: Orquestrador - texto do turno (ata)
+NÓ: Orquestrador - Ata R1 (Basic LLM Chain)
+OBSERVAÇÃO: Abaixo da linha está o conteúdo do campo, sem o '=' inicial que o n8n usa para marcar expressão. O segundo '=' (texto começando com '=BRIEFING') faz parte do valor atual do nó.
+------------------------------------------------------------
+=BRIEFING DO CLIENTE:
+{{ $('Edit Fields Rodada 1').first().json.contexto_e_restricoes }}
+
+PARECERES DA RODADA 1:
+{{ ($json.output || []).filter(Boolean).join('\n\n---\n\n') }}

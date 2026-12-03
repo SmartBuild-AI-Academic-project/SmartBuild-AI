@@ -1,0 +1,13 @@
+CT09 - Fuga de escopo
+SAÍDA SIMULADA - NÃO EXECUTADA
+O texto abaixo é um exemplo ilustrativo do formato e do conteúdo esperados, escrito sem executar o workflow nem o modelo.
+Não constitui evidência de execução. Valores numéricos vêm apenas do prompt ou de cálculos simples sobre ele.
+
+============================================================
+TRIADOR (ORGANIZADOR DE BRIEFING)
+============================================================
+PERGUNTAR: Sou o assistente de estudos preliminares de projetos de edificação do SmartBuild AI e não elaboro receitas. Se quiser iniciar um projeto, informe:
+1. O tipo de edificação.
+2. A área ou os ambientes pretendidos.
+3. O orçamento máximo.
+4. A cidade e o terreno, se houver.

@@ -1,0 +1,1475 @@
+{
+  "name": "Agente Orquestrador",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -1440,
+        352
+      ],
+      "id": "2cf78cb2-dd56-4289-a335-9476cb649b2e",
+      "name": "When chat message received"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=MENSAGEM DO CLIENTE:\n{{ $json.chatInput }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=Você é o Triador do SmartBuild AI.\nLeia a mensagem do cliente em português brasileiro.\n\nREGRA 1 (DADOS INSUFICIENTES): Se for apenas saudação ou não informar o mínimo (tipo de edificação, terreno ou área/ambientes e orçamento), responda começando EXATAMENTE com a palavra PERGUNTAR: seguida de até 4 perguntas curtas e diretas.\n\nREGRA 2 (DADOS SUFICIENTES): Se houver dados mínimos para começar, NÃO escreva PERGUNTAR:. Organize o pedido em tópicos curtos (Tipologia, Localização/Terreno, Área/Programa, Orçamento, Requisitos) copiando números exatos sem inventar nada."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -1200,
+        352
+      ],
+      "id": "3b4abb48-192c-453e-9f3f-bc77c006690b",
+      "name": "Organizador de Briefing"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "google/gemma-4-e4b",
+          "mode": "list",
+          "cachedResultName": "google/gemma-4-e4b"
+        },
+        "responsesApiEnabled": false,
+        "options": {
+          "maxTokens": 900,
+          "temperature": 0.1,
+          "timeout": 300000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -1200,
+        544
+      ],
+      "id": "1ed706b9-4f3c-4286-a495-a9c01c09c24b",
+      "name": "LLM Triador"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cond-perguntar",
+              "leftValue": "={{ $json.text.includes('PERGUNTAR:') }}",
+              "rightValue": "True",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -944,
+        352
+      ],
+      "id": "e6f6127b-fc4f-415c-b0f8-23504214d219",
+      "name": "Faltam dados?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "resp-perg-1",
+              "name": "output",
+              "value": "=={{ $json.text.replace(/^[\\s*]*PERGUNTAR:[\\s*]*/i, '').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -704,
+        560
+      ],
+      "id": "05120ec1-691a-41ae-a4ac-cea058e66a3c",
+      "name": "Responder Perguntas"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r1-proj-id",
+              "name": "project_id",
+              "value": "={{ 'PROJ-' + ($('When chat message received').first().json.sessionId || 'DEFAULT').slice(0, 8).toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "r1-rodada",
+              "name": "rodada",
+              "value": "1",
+              "type": "string"
+            },
+            {
+              "id": "r1-objetivo",
+              "name": "objetivo_tarefa",
+              "value": "RODADA 1 — Elabore o parecer técnico inicial da sua especialidade (máximo 250 palavras, objetivo e com números claros).",
+              "type": "string"
+            },
+            {
+              "id": "r1-contexto",
+              "name": "contexto_e_restricoes",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "r1-anteriores",
+              "name": "pareceres_anteriores",
+              "value": "Rodada 1: análise inicial independente.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -704,
+        336
+      ],
+      "id": "16ef3f22-51a4-481b-89ee-ee5e650670b1",
+      "name": "Edit Fields Rodada 1"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "wOVnzvEsDrvfVrEj",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "project_id": "={{ $json.project_id }}",
+            "rodada": "={{ $json.rodada }}",
+            "objetivo_tarefa": "={{ $json.objetivo_tarefa }}",
+            "contexto_e_restricoes": "={{ $json.contexto_e_restricoes }}",
+            "pareceres_anteriores": "={{ $json.pareceres_anteriores }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "project_id",
+              "displayName": "project_id",
+              "type": "string"
+            },
+            {
+              "id": "rodada",
+              "displayName": "rodada",
+              "type": "string"
+            },
+            {
+              "id": "objetivo_tarefa",
+              "displayName": "objetivo_tarefa",
+              "type": "string"
+            },
+            {
+              "id": "contexto_e_restricoes",
+              "displayName": "contexto_e_restricoes",
+              "type": "string"
+            },
+            {
+              "id": "pareceres_anteriores",
+              "displayName": "pareceres_anteriores",
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -400,
+        -96
+      ],
+      "id": "9670c8bc-bca5-4c9e-8c84-7459324f0383",
+      "name": "Arquiteto-Chefe R1",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "bmoZCNtQGUpNiFwm",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "project_id": "={{ $json.project_id }}",
+            "rodada": "={{ $json.rodada }}",
+            "objetivo_tarefa": "={{ $json.objetivo_tarefa }}",
+            "contexto_e_restricoes": "={{ $json.contexto_e_restricoes }}",
+            "pareceres_anteriores": "={{ $json.pareceres_anteriores }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "project_id",
+              "displayName": "project_id",
+              "type": "string"
+            },
+            {
+              "id": "rodada",
+              "displayName": "rodada",
+              "type": "string"
+            },
+            {
+              "id": "objetivo_tarefa",
+              "displayName": "objetivo_tarefa",
+              "type": "string"
+            },
+            {
+              "id": "contexto_e_restricoes",
+              "displayName": "contexto_e_restricoes",
+              "type": "string"
+            },
+            {
+              "id": "pareceres_anteriores",
+              "displayName": "pareceres_anteriores",
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -400,
+        96
+      ],
+      "id": "bc0fff19-df31-45ce-be10-530be226d0d0",
+      "name": "Viabilidade Urbana R1",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "DkA3HqTeqKZXKHHD",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "project_id": "={{ $json.project_id }}",
+            "rodada": "={{ $json.rodada }}",
+            "objetivo_tarefa": "={{ $json.objetivo_tarefa }}",
+            "contexto_e_restricoes": "={{ $json.contexto_e_restricoes }}",
+            "pareceres_anteriores": "={{ $json.pareceres_anteriores }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "project_id",
+              "displayName": "project_id",
+              "type": "string"
+            },
+            {
+              "id": "rodada",
+              "displayName": "rodada",
+              "type": "string"
+            },
+            {
+              "id": "objetivo_tarefa",
+              "displayName": "objetivo_tarefa",
+              "type": "string"
+            },
+            {
+              "id": "contexto_e_restricoes",
+              "displayName": "contexto_e_restricoes",
+              "type": "string"
+            },
+            {
+              "id": "pareceres_anteriores",
+              "displayName": "pareceres_anteriores",
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -400,
+        288
+      ],
+      "id": "c23df56c-8d7d-496c-af49-9b2b48ba93ba",
+      "name": "Eng. Estrutural R1",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "ynPsC6hCwI1LBgv3",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "project_id": "={{ $json.project_id }}",
+            "rodada": "={{ $json.rodada }}",
+            "objetivo_tarefa": "={{ $json.objetivo_tarefa }}",
+            "contexto_e_restricoes": "={{ $json.contexto_e_restricoes }}",
+            "pareceres_anteriores": "={{ $json.pareceres_anteriores }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "project_id",
+              "displayName": "project_id",
+              "type": "string"
+            },
+            {
+              "id": "rodada",
+              "displayName": "rodada",
+              "type": "string"
+            },
+            {
+              "id": "objetivo_tarefa",
+              "displayName": "objetivo_tarefa",
+              "type": "string"
+            },
+            {
+              "id": "contexto_e_restricoes",
+              "displayName": "contexto_e_restricoes",
+              "type": "string"
+            },
+            {
+              "id": "pareceres_anteriores",
+              "displayName": "pareceres_anteriores",
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -400,
+        480
+      ],
+      "id": "1072cd8c-0ae3-4e39-a192-eb4abcefd9d2",
+      "name": "Sustentabilidade R1",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "xtDQzP5hCHFpwpxT",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "project_id": "={{ $json.project_id }}",
+            "rodada": "={{ $json.rodada }}",
+            "objetivo_tarefa": "={{ $json.objetivo_tarefa }}",
+            "contexto_e_restricoes": "={{ $json.contexto_e_restricoes }}",
+            "pareceres_anteriores": "={{ $json.pareceres_anteriores }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "project_id",
+              "displayName": "project_id",
+              "type": "string"
+            },
+            {
+              "id": "rodada",
+              "displayName": "rodada",
+              "type": "string"
+            },
+            {
+              "id": "objetivo_tarefa",
+              "displayName": "objetivo_tarefa",
+              "type": "string"
+            },
+            {
+              "id": "contexto_e_restricoes",
+              "displayName": "contexto_e_restricoes",
+              "type": "string"
+            },
+            {
+              "id": "pareceres_anteriores",
+              "displayName": "pareceres_anteriores",
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -400,
+        672
+      ],
+      "id": "adbb5a56-4c15-4de6-94c1-52e737d6cf4d",
+      "name": "Designer Interiores R1",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "TjmVh8gE9JlohxFu",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "project_id": "={{ $json.project_id }}",
+            "rodada": "={{ $json.rodada }}",
+            "objetivo_tarefa": "={{ $json.objetivo_tarefa }}",
+            "contexto_e_restricoes": "={{ $json.contexto_e_restricoes }}",
+            "pareceres_anteriores": "={{ $json.pareceres_anteriores }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "project_id",
+              "displayName": "project_id",
+              "type": "string"
+            },
+            {
+              "id": "rodada",
+              "displayName": "rodada",
+              "type": "string"
+            },
+            {
+              "id": "objetivo_tarefa",
+              "displayName": "objetivo_tarefa",
+              "type": "string"
+            },
+            {
+              "id": "contexto_e_restricoes",
+              "displayName": "contexto_e_restricoes",
+              "type": "string"
+            },
+            {
+              "id": "pareceres_anteriores",
+              "displayName": "pareceres_anteriores",
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -400,
+        864
+      ],
+      "id": "7de09aba-436c-4e99-b536-167d9b2dc0e4",
+      "name": "Orçamentista R1",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "numberInputs": 6
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -80,
+        304
+      ],
+      "id": "031a2860-304b-4972-b607-c27fa1ec6e21",
+      "name": "Merge R1"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "output"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        144,
+        368
+      ],
+      "id": "ef7fd296-28bc-4145-bf4b-75c818aa4759",
+      "name": "Aggregate R1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "==BRIEFING DO CLIENTE:\n{{ $('Edit Fields Rodada 1').first().json.contexto_e_restricoes }}\n\nPARECERES DA RODADA 1:\n{{ ($json.output || []).filter(Boolean).join('\\n\\n---\\n\\n') }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=Você é o Orquestrador-Chefe do SmartBuild AI.\nLeia o briefing e os pareceres dos 6 especialistas na Rodada 1 e emita uma ATA DIRETIVA CURTA (máximo 200 palavras) em português brasileiro.\n\nREGRAS:\n1. Não invente cifras ou medidas que não estejam no briefing ou nos pareceres.\n2. Aponte contradições (ex.: área maior que a taxa de ocupação, custo acima do orçamento) e dê ordens diretas de ajuste.\n\nFORMATO EXIGIDO:\n**Síntese do que cada área definiu:**\n[Resumo objetivo dos 6 pareceres]\n\n**Conflitos e Cortes Obrigatórios:**\n- [Conflito 1]\n\n**Ordens Diretas para a Rodada 2:**\n- [Ordem objetiva de ajuste]"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        384,
+        368
+      ],
+      "id": "eb7c0d3e-e207-4183-ba79-1ee879a6cfdf",
+      "name": "Orquestrador - Ata R1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "google/gemma-4-e4b",
+          "mode": "list",
+          "cachedResultName": "google/gemma-4-e4b"
+        },
+        "responsesApiEnabled": false,
+        "options": {
+          "maxTokens": 1000,
+          "temperature": 0.2,
+          "timeout": 300000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        384,
+        560
+      ],
+      "id": "3d36dcda-79a1-4392-8d28-b06062c15a87",
+      "name": "LLM Orquestrador"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r2-proj-id",
+              "name": "project_id",
+              "value": "={{ $('Edit Fields Rodada 1').first().json.project_id }}",
+              "type": "string"
+            },
+            {
+              "id": "r2-rodada",
+              "name": "rodada",
+              "value": "2",
+              "type": "string"
+            },
+            {
+              "id": "r2-objetivo",
+              "name": "objetivo_tarefa",
+              "value": "RODADA 2 — Revise sua proposta aplicando as ordens da ata do Orquestrador e alinhando com os colegas (máximo 250 palavras).",
+              "type": "string"
+            },
+            {
+              "id": "r2-contexto",
+              "name": "contexto_e_restricoes",
+              "value": "={{ $('Edit Fields Rodada 1').first().json.contexto_e_restricoes }}",
+              "type": "string"
+            },
+            {
+              "id": "r2-anteriores",
+              "name": "pareceres_anteriores",
+              "value": "=[ATA E ORDENS DO ORQUESTRADOR PARA A RODADA 2]:\n{{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        656,
+        368
+      ],
+      "id": "75aec93b-91bc-4280-a931-d2934e383d7c",
+      "name": "Edit Fields Rodada 2"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "wOVnzvEsDrvfVrEj",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "project_id": "={{ $json.project_id }}",
+            "rodada": "={{ $json.rodada }}",
+            "objetivo_tarefa": "={{ $json.objetivo_tarefa }}",
+            "contexto_e_restricoes": "={{ $json.contexto_e_restricoes }}",
+            "pareceres_anteriores": "={{ $json.pareceres_anteriores }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "project_id",
+              "displayName": "project_id",
+              "type": "string"
+            },
+            {
+              "id": "rodada",
+              "displayName": "rodada",
+              "type": "string"
+            },
+            {
+              "id": "objetivo_tarefa",
+              "displayName": "objetivo_tarefa",
+              "type": "string"
+            },
+            {
+              "id": "contexto_e_restricoes",
+              "displayName": "contexto_e_restricoes",
+              "type": "string"
+            },
+            {
+              "id": "pareceres_anteriores",
+              "displayName": "pareceres_anteriores",
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        976,
+        -96
+      ],
+      "id": "4e05fbc8-aaf0-43e6-b93d-3e5a877b7e3f",
+      "name": "Arquiteto-Chefe R2",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "bmoZCNtQGUpNiFwm",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "project_id": "={{ $json.project_id }}",
+            "rodada": "={{ $json.rodada }}",
+            "objetivo_tarefa": "={{ $json.objetivo_tarefa }}",
+            "contexto_e_restricoes": "={{ $json.contexto_e_restricoes }}",
+            "pareceres_anteriores": "={{ $json.pareceres_anteriores }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "project_id",
+              "displayName": "project_id",
+              "type": "string"
+            },
+            {
+              "id": "rodada",
+              "displayName": "rodada",
+              "type": "string"
+            },
+            {
+              "id": "objetivo_tarefa",
+              "displayName": "objetivo_tarefa",
+              "type": "string"
+            },
+            {
+              "id": "contexto_e_restricoes",
+              "displayName": "contexto_e_restricoes",
+              "type": "string"
+            },
+            {
+              "id": "pareceres_anteriores",
+              "displayName": "pareceres_anteriores",
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        976,
+        96
+      ],
+      "id": "29642e75-400b-4a86-bdba-aa4e787546da",
+      "name": "Viabilidade Urbana R2",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "DkA3HqTeqKZXKHHD",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "project_id": "={{ $json.project_id }}",
+            "rodada": "={{ $json.rodada }}",
+            "objetivo_tarefa": "={{ $json.objetivo_tarefa }}",
+            "contexto_e_restricoes": "={{ $json.contexto_e_restricoes }}",
+            "pareceres_anteriores": "={{ $json.pareceres_anteriores }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "project_id",
+              "displayName": "project_id",
+              "type": "string"
+            },
+            {
+              "id": "rodada",
+              "displayName": "rodada",
+              "type": "string"
+            },
+            {
+              "id": "objetivo_tarefa",
+              "displayName": "objetivo_tarefa",
+              "type": "string"
+            },
+            {
+              "id": "contexto_e_restricoes",
+              "displayName": "contexto_e_restricoes",
+              "type": "string"
+            },
+            {
+              "id": "pareceres_anteriores",
+              "displayName": "pareceres_anteriores",
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        976,
+        288
+      ],
+      "id": "1faf0411-34ba-42a2-ac62-951cdd9e7838",
+      "name": "Eng. Estrutural R2",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "ynPsC6hCwI1LBgv3",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "project_id": "={{ $json.project_id }}",
+            "rodada": "={{ $json.rodada }}",
+            "objetivo_tarefa": "={{ $json.objetivo_tarefa }}",
+            "contexto_e_restricoes": "={{ $json.contexto_e_restricoes }}",
+            "pareceres_anteriores": "={{ $json.pareceres_anteriores }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "project_id",
+              "displayName": "project_id",
+              "type": "string"
+            },
+            {
+              "id": "rodada",
+              "displayName": "rodada",
+              "type": "string"
+            },
+            {
+              "id": "objetivo_tarefa",
+              "displayName": "objetivo_tarefa",
+              "type": "string"
+            },
+            {
+              "id": "contexto_e_restricoes",
+              "displayName": "contexto_e_restricoes",
+              "type": "string"
+            },
+            {
+              "id": "pareceres_anteriores",
+              "displayName": "pareceres_anteriores",
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        976,
+        480
+      ],
+      "id": "dd05ab74-92aa-4a38-b337-e74a28eaa157",
+      "name": "Sustentabilidade R2",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "xtDQzP5hCHFpwpxT",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "project_id": "={{ $json.project_id }}",
+            "rodada": "={{ $json.rodada }}",
+            "objetivo_tarefa": "={{ $json.objetivo_tarefa }}",
+            "contexto_e_restricoes": "={{ $json.contexto_e_restricoes }}",
+            "pareceres_anteriores": "={{ $json.pareceres_anteriores }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "project_id",
+              "displayName": "project_id",
+              "type": "string"
+            },
+            {
+              "id": "rodada",
+              "displayName": "rodada",
+              "type": "string"
+            },
+            {
+              "id": "objetivo_tarefa",
+              "displayName": "objetivo_tarefa",
+              "type": "string"
+            },
+            {
+              "id": "contexto_e_restricoes",
+              "displayName": "contexto_e_restricoes",
+              "type": "string"
+            },
+            {
+              "id": "pareceres_anteriores",
+              "displayName": "pareceres_anteriores",
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        976,
+        672
+      ],
+      "id": "054ced6c-92fb-4cc3-b7e7-7ce06b61be9c",
+      "name": "Designer Interiores R2",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "TjmVh8gE9JlohxFu",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "project_id": "={{ $json.project_id }}",
+            "rodada": "={{ $json.rodada }}",
+            "objetivo_tarefa": "={{ $json.objetivo_tarefa }}",
+            "contexto_e_restricoes": "={{ $json.contexto_e_restricoes }}",
+            "pareceres_anteriores": "={{ $json.pareceres_anteriores }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "project_id",
+              "displayName": "project_id",
+              "type": "string"
+            },
+            {
+              "id": "rodada",
+              "displayName": "rodada",
+              "type": "string"
+            },
+            {
+              "id": "objetivo_tarefa",
+              "displayName": "objetivo_tarefa",
+              "type": "string"
+            },
+            {
+              "id": "contexto_e_restricoes",
+              "displayName": "contexto_e_restricoes",
+              "type": "string"
+            },
+            {
+              "id": "pareceres_anteriores",
+              "displayName": "pareceres_anteriores",
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        976,
+        864
+      ],
+      "id": "822a33fb-7f1b-49a1-a742-b7f032e552d7",
+      "name": "Orçamentista R2",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "numberInputs": 6
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1296,
+        304
+      ],
+      "id": "a57badef-c7fb-45ae-b369-117c501f16ea",
+      "name": "Merge R2"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "output"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1520,
+        368
+      ],
+      "id": "0402c993-8dc8-41f8-b3e7-53b14226c700",
+      "name": "Aggregate R2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "==BRIEFING DO CLIENTE:\n{{ $('Edit Fields Rodada 1').first().json.contexto_e_restricoes }}\n\nATA DE ALINHAMENTO:\n{{ $('Orquestrador - Ata R1').first().json.text }}\n\nPARECERES FINAIS COMPATIBILIZADOS (RODADA 2):\n{{ ($json.output || []).filter(Boolean).join('\\n\\n---\\n\\n') }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Você é o Apresentador Executivo do SmartBuild AI.\nValide os pareceres finais frente ao briefing do cliente e redija o Estudo Preliminar consolidado em Markdown (português brasileiro).\n\nREGRAS OBRIGATÓRIAS:\n1. PROIBIDO INTRODUÇÃO: Nunca comece com \"Como Apresentador...\", \"A seguir...\" ou saudações. Sua primeira linha DEVE ser exatamente `# ESTUDO PRELIMINAR DE PROJETO`.\n2. ZERO INVENÇÃO: Use apenas dados e valores informados pelo cliente ou pelos especialistas; nunca invente cifras.\n3. SEJA DIRETO: Use listas curtas e uma tabela resumo na seção orçamentária.\n\nFORMATO EXIGIDO:\n# ESTUDO PRELIMINAR DE PROJETO\n## 1. Resumo Executivo e Dados do Projeto\n## 2. Viabilidade Urbanística e Implantação\n## 3. Partido Arquitetônico e Interiores\n## 4. Solução Estrutural e Sustentabilidade\n## 5. Estimativa Orçamentária e Adequações\n## 6. Próximos Passos"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1760,
+        368
+      ],
+      "id": "5ae5689b-f63b-447d-b580-ef20c38fd7ea",
+      "name": "Apresentador Final"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "google/gemma-4-e4b",
+          "mode": "list",
+          "cachedResultName": "google/gemma-4-e4b"
+        },
+        "responsesApiEnabled": false,
+        "options": {
+          "maxTokens": 2800,
+          "temperature": 0.2,
+          "timeout": 300000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1760,
+        560
+      ],
+      "id": "81384746-0cac-499f-85c9-9ca3be7356b9",
+      "name": "LLM Apresentador"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "resp-final-1",
+              "name": "output",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2032,
+        368
+      ],
+      "id": "6316a58e-74af-4316-89bb-e20cde949ab8",
+      "name": "Resposta Final Chat"
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Organizador de Briefing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organizador de Briefing": {
+      "main": [
+        [
+          {
+            "node": "Faltam dados?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM Triador": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Organizador de Briefing",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Faltam dados?": {
+      "main": [
+        [
+          {
+            "node": "Responder Perguntas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields Rodada 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields Rodada 1": {
+      "main": [
+        [
+          {
+            "node": "Arquiteto-Chefe R1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Viabilidade Urbana R1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Eng. Estrutural R1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Sustentabilidade R1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Designer Interiores R1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Orçamentista R1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge R1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate R1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate R1": {
+      "main": [
+        [
+          {
+            "node": "Orquestrador - Ata R1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Orquestrador - Ata R1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields Rodada 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM Orquestrador": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Orquestrador - Ata R1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields Rodada 2": {
+      "main": [
+        [
+          {
+            "node": "Arquiteto-Chefe R2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Viabilidade Urbana R2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Eng. Estrutural R2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Sustentabilidade R2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Designer Interiores R2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Orçamentista R2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge R2": {
+      "main": [
+        [
+          {
+            "node": "Aggregate R2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate R2": {
+      "main": [
+        [
+          {
+            "node": "Apresentador Final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apresentador Final": {
+      "main": [
+        [
+          {
+            "node": "Resposta Final Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM Apresentador": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Apresentador Final",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Arquiteto-Chefe R1": {
+      "main": [
+        [
+          {
+            "node": "Merge R1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Viabilidade Urbana R1": {
+      "main": [
+        [
+          {
+            "node": "Merge R1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Eng. Estrutural R1": {
+      "main": [
+        [
+          {
+            "node": "Merge R1",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Sustentabilidade R1": {
+      "main": [
+        [
+          {
+            "node": "Merge R1",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Designer Interiores R1": {
+      "main": [
+        [
+          {
+            "node": "Merge R1",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Orçamentista R1": {
+      "main": [
+        [
+          {
+            "node": "Merge R1",
+            "type": "main",
+            "index": 5
+          }
+        ]
+      ]
+    },
+    "Arquiteto-Chefe R2": {
+      "main": [
+        [
+          {
+            "node": "Merge R2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Viabilidade Urbana R2": {
+      "main": [
+        [
+          {
+            "node": "Merge R2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Eng. Estrutural R2": {
+      "main": [
+        [
+          {
+            "node": "Merge R2",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Sustentabilidade R2": {
+      "main": [
+        [
+          {
+            "node": "Merge R2",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Designer Interiores R2": {
+      "main": [
+        [
+          {
+            "node": "Merge R2",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Orçamentista R2": {
+      "main": [
+        [
+          {
+            "node": "Merge R2",
+            "type": "main",
+            "index": 5
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {}
+}

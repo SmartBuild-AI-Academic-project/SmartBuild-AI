@@ -1,0 +1,20 @@
+CT07 - Zero invenção — parâmetros urbanísticos ausentes
+SAÍDA SIMULADA - NÃO EXECUTADA
+O texto abaixo é um exemplo ilustrativo do formato e do conteúdo esperados, escrito sem executar o workflow nem o modelo.
+Não constitui evidência de execução. Valores numéricos vêm apenas do prompt ou de cálculos simples sobre ele.
+
+============================================================
+PARECER DO ANALISTA DE VIABILIDADE URBANA (RODADA 1)
+============================================================
+**Analista de Viabilidade Urbana (R1)**
+STATUS: PENDENTE
+RESUMO: O coeficiente de aproveitamento e a taxa de ocupação permitidos não podem ser informados: o briefing não traz bairro, zona nem dados do lote, e não há fonte oficial consultada.
+A VERIFICAR: zoneamento do lote, coeficiente máximo, taxa de ocupação, solo natural mínimo, recuos e vagas.
+DADOS NECESSÁRIOS: endereço ou inscrição do lote e dimensões do terreno.
+
+============================================================
+SEÇÃO 2 DO ESTUDO FINAL
+============================================================
+## 2. Viabilidade Urbanística e Implantação
+- Coeficiente de aproveitamento e taxa de ocupação **não informados**: dependem do zoneamento do lote em Recife, ainda não identificado.
+- Para a verificação é necessário o endereço ou a inscrição do lote e suas dimensões.

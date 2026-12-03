@@ -1,0 +1,157 @@
+CT01 - Briefing completo — Centro de Diagnóstico por Imagem e Hospital-Dia (ponta a ponta)
+SAÍDA SIMULADA - NÃO EXECUTADA
+O texto abaixo é um exemplo ilustrativo do formato e do conteúdo esperados, escrito sem executar o workflow nem o modelo.
+Não constitui evidência de execução. Valores numéricos vêm apenas do prompt ou de cálculos simples sobre ele.
+
+============================================================
+TRIADOR (ORGANIZADOR DE BRIEFING)
+============================================================
+**Tipologia:** Centro de Diagnóstico por Imagem e Hospital-Dia (Instituto Saúde Diagnóstica).
+
+**Localização/Terreno:** Ilha do Leite, Recife-PE; lote urbano plano de 22 m x 35 m (770 m²); testada principal voltada para o Leste. Verificar parâmetros da Lei de Uso e Ocupação do Solo de Recife (coeficiente de aproveitamento, taxa de ocupação, solo natural mínimo, recuos e vagas para estabelecimentos assistenciais de saúde).
+
+**Área/Programa:** 920 m² em térreo + 2 pavimentos + cobertura técnica.
+- Térreo: recepção com triagem digital, espera para 35 pacientes, 1 Ressonância Magnética 1.5T (gaiola de Faraday e tubo de quench), 1 Tomografia (blindagem baritada), 2 Ultrassonografias, 10 vagas (2 PCD) e área coberta para ambulância.
+- 1º pavimento: análises clínicas (4 boxes), 4 consultórios, farmácia satélite, copa/vestiários e sanitários PCD.
+- 2º pavimento (Hospital-Dia): 2 salas de procedimentos/endoscopia, RPA com 4 leitos, posto de enfermagem, CME simplificada, utilidades/expurgo e 2 elevadores (social e maca/serviço).
+
+**Orçamento:** teto de R$ 3.600.000,00 (inclui blindagens, elevador de maca, climatização hospitalar, gerador e usina solar). Prazo máximo: 14 meses.
+
+**Requisitos:** concreto armado com lajes reforçadas no térreo para a RM (≈ 4,5 t) e isolamento antivibração; vãos de 7,5 m; RDC 50 (piso monolítico, rodapé arredondado, pintura antimicrobiana, iluminação sem ofuscamento, isolamento acústico); usina solar de 65 kWp com gerador/nobreak; VRF com renovação de ar filtrada (HEPA no Hospital-Dia); captação pluvial; brises na fachada oeste.
+
+============================================================
+PARECERES DA RODADA 1 (CONDENSADOS)
+============================================================
+**Arquiteto-Chefe**
+PARTIDO ARQUITETÔNICO (Rodada 1)
+- Três pavimentos sobre o lote de 770 m²: térreo com fluxo de pacientes e imagem pesada, 1º pavimento ambulatorial e 2º pavimento do Hospital-Dia.
+- Testada leste como acesso principal; embarque/desembarque de ambulância coberto, separado do acesso social.
+- Área média por pavimento ≈ 307 m² (920 m² ÷ 3), sem contar a cobertura técnica.
+- Separar fluxos de pacientes, colaboradores e material limpo/sujo (CME e expurgo no 2º pavimento).
+PENDÊNCIAS: levantamento topográfico, parâmetros urbanísticos e dimensões das salas de RM e TC (fabricante).
+
+**Analista de Viabilidade Urbana**
+STATUS: PENDENTE
+RESUMO: Os parâmetros da Lei de Uso e Ocupação do Solo de Recife não constam do briefing e não podem ser afirmados sem consulta oficial.
+INDICADORES DERIVADOS DO BRIEFING:
+- Coeficiente de aproveitamento pretendido: 920 m² ÷ 770 m² ≈ 1,19.
+- Distribuindo a área igualmente nos três pavimentos (≈ 307 m²), a ocupação do lote seria ≈ 40% (hipótese de trabalho, sem layout).
+A VERIFICAR: coeficiente máximo, taxa de ocupação, solo natural mínimo, recuos e número de vagas exigidas.
+
+**Engenheiro Estrutural**
+STATUS: PENDENTE
+RESUMO: Concreto armado com vãos de 7,5 m é compatível com o programa, mas a carga concentrada da RM (≈ 4,5 t) e o isolamento antivibração dependem de dados geotécnicos e do fabricante, não fornecidos.
+CRITÉRIOS AVALIADOS:
+- Fundação e solo: necessário relatório de sondagem do lote.
+- Cargas: laje reforçada no térreo sob o equipamento.
+- Vibração: base isolada conforme exigência do fabricante.
+- Elevadores: social e maca exigem poço e reforços locais.
+PENDÊNCIAS: sondagem, ficha técnica da RM e da TC, posição dos poços.
+
+**Especialista em Sustentabilidade**
+STATUS: PENDENTE
+RESUMO: A usina de 65 kWp depende da área livre da cobertura técnica, que também abrigará a climatização; gerador/nobreak deve atender cargas críticas.
+- Solar: verificar área e sombreamento; integrar ao gerador e ao nobreak hospitalar.
+- Climatização: VRF de alta eficiência; HEPA no Hospital-Dia aumenta perda de carga e consumo.
+- Água: captação pluvial para irrigação e limpeza externa.
+- Brises: fachada oeste, a detalhar.
+PENDÊNCIAS: consumo de energia, área da cobertura técnica, espaço para dutos e forros.
+
+**Designer de Interiores**
+DIRETRIZES (RDC 50, conforme briefing)
+- Pisos monolíticos vinílicos ou epóxi com rodapé hospitalar arredondado nas áreas assistenciais.
+- Pinturas laváveis antimicrobianas em exames, RPA e procedimentos.
+- Iluminação humanizada sem ofuscamento em exames e RPA.
+- Isolamento acústico reforçado nos consultórios e na sala de RM.
+PENDÊNCIAS: lista e dimensões dos ambientes para quantificar acabamentos.
+
+**Orçamentista**
+STATUS: PENDENTE
+RESUMO: Não há base de preços nem quantitativos; não é possível validar se o teto de R$ 3.600.000,00 comporta o escopo.
+- Indicador derivado: R$ 3.600.000,00 ÷ 920 m² ≈ R$ 3.913/m² (referência, sem composição de custos).
+- Itens de maior impacto citados: blindagens, elevador de maca, climatização com filtragem, gerador e usina de 65 kWp.
+- Equipamentos de imagem (RM e TC) não aparecem como incluídos no teto: confirmar.
+PENDÊNCIAS: data-base de preços, quantitativos, padrão de acabamento, inclusão de equipamentos médicos.
+
+============================================================
+ATA DO ORQUESTRADOR (RODADA 1)
+============================================================
+**Síntese do que cada área definiu:**
+- Arquitetura: três pavimentos; térreo para pacientes e imagem pesada; Hospital-Dia no 2º pavimento (≈ 307 m² por pavimento, em média).
+- Viabilidade: coeficiente de aproveitamento pretendido ≈ 1,19; parâmetros legais ainda não verificados.
+- Estrutura: viável em concreto armado, condicionada à sondagem e ao projeto do fabricante da RM.
+- Sustentabilidade: 65 kWp dependem da área livre da cobertura técnica.
+- Interiores: diretrizes da RDC 50 definidas, sem dimensionamento.
+- Orçamento: sem base de preços; referência ≈ R$ 3.913/m².
+
+**Conflitos e Cortes Obrigatórios:**
+- Parâmetros urbanísticos não confirmados (coeficiente, ocupação, recuos, vagas, solo natural).
+- Cobertura técnica disputada entre usina solar e climatização.
+- Teto de R$ 3.600.000,00 sem confirmação de inclusão dos equipamentos médicos.
+- Dados geotécnicos e do fabricante ausentes.
+
+**Ordens Diretas para a Rodada 2:**
+- Viabilidade: listar os parâmetros a verificar e a ocupação resultante, como hipótese.
+- Estrutural: declarar premissas de carga e pendências geotécnicas.
+- Sustentabilidade: condicionar os 65 kWp à área da cobertura.
+- Designer: relacionar ambientes e acabamentos por pavimento.
+- Orçamentista: apontar itens de maior impacto e o que precisa ser confirmado.
+
+============================================================
+PARECERES DA RODADA 2 (CONDENSADOS)
+============================================================
+**Arquiteto-Chefe (R2):** Partido mantido em três pavimentos; acessos de pacientes e de ambulância separados no térreo; cobertura técnica reservada à usina solar e à climatização, sujeita à confirmação da área livre. Pendências: topografia e dimensões das salas de RM e TC.
+
+**Analista de Viabilidade Urbana (R2):** STATUS: PENDENTE. Parâmetros a verificar: coeficiente máximo, taxa de ocupação, solo natural mínimo, recuos e vagas. Referências do briefing: coeficiente pretendido ≈ 1,19; ocupação ≈ 40% se distribuída igualmente (hipótese). As 10 vagas e a área de ambulância competem pelo térreo: confirmar compatibilidade com ocupação e solo natural.
+
+**Engenheiro Estrutural (R2):** STATUS: PENDENTE. Premissas: concreto armado, vãos de 7,5 m, laje reforçada sob a RM (≈ 4,5 t). Pendências: sondagem, ficha técnica da RM e da TC, posição dos poços de elevador.
+
+**Especialista em Sustentabilidade (R2):** Usina de 65 kWp condicionada à área livre da cobertura; gerador/nobreak apenas para cargas críticas; VRF com HEPA no Hospital-Dia exige reserva de espaço para dutos e filtros.
+
+**Designer de Interiores (R2):** Térreo: piso monolítico e isolamento acústico na RM. 1º pavimento: consultórios com isolamento reforçado. 2º pavimento: RPA e procedimentos com pintura antimicrobiana e iluminação sem ofuscamento. Quantitativos dependem do dimensionamento dos ambientes.
+
+**Orçamentista (R2):** STATUS: PENDENTE. Itens de maior impacto: blindagens, elevador de maca, climatização com HEPA, gerador e usina de 65 kWp. Referência ≈ R$ 3.913/m², sem composição. Confirmar se os equipamentos médicos estão dentro do teto.
+
+============================================================
+RESPOSTA FINAL NO CHAT (APRESENTADOR FINAL)
+============================================================
+# ESTUDO PRELIMINAR DE PROJETO
+
+## 1. Resumo Executivo e Dados do Projeto
+- Centro de Diagnóstico por Imagem e Hospital-Dia (Instituto Saúde Diagnóstica), Ilha do Leite, Recife-PE.
+- Lote plano de 22 m x 35 m (770 m²), testada principal a Leste.
+- Área pretendida: 920 m² em térreo + 2 pavimentos + cobertura técnica. Teto: R$ 3.600.000,00. Prazo: 14 meses.
+- Situação: estudo preliminar com **pendências** em parâmetros urbanísticos, geotecnia e orçamento.
+
+## 2. Viabilidade Urbanística e Implantação
+- Coeficiente de aproveitamento pretendido ≈ 1,19 (920 m² ÷ 770 m²).
+- Ocupação ≈ 40% apenas como hipótese (área igual nos três pavimentos).
+- **A verificar:** coeficiente máximo, taxa de ocupação, solo natural mínimo, recuos e vagas exigidas.
+- As 10 vagas e a área de ambulância competem pelo térreo.
+
+## 3. Partido Arquitetônico e Interiores
+- Térreo: pacientes e imagem pesada. 1º pavimento: ambulatório. 2º pavimento: Hospital-Dia.
+- Acessos de pacientes e de ambulância separados.
+- Interiores conforme RDC 50: piso monolítico, rodapé arredondado, pintura antimicrobiana, iluminação sem ofuscamento e isolamento acústico em consultórios e na sala de RM.
+
+## 4. Solução Estrutural e Sustentabilidade
+- Concreto armado, vãos de 7,5 m, laje reforçada sob a RM (≈ 4,5 t) e base isolada.
+- Pendências: sondagem, ficha técnica da RM e da TC, poços de elevador.
+- Usina de 65 kWp condicionada à área da cobertura técnica; gerador/nobreak para cargas críticas; VRF com HEPA no Hospital-Dia; captação pluvial; brises na fachada oeste.
+
+## 5. Estimativa Orçamentária e Adequações
+
+| Item | Situação |
+|---|---|
+| Teto informado | R$ 3.600.000,00 |
+| Área pretendida | 920 m² |
+| Indicador derivado | ≈ R$ 3.913/m² (referência, sem composição) |
+| Itens de maior impacto | Blindagens, elevador de maca, climatização com HEPA, gerador, usina de 65 kWp |
+| Equipamentos médicos | A confirmar se estão no teto |
+| Estimativa detalhada | Pendente (base de preços e quantitativos) |
+
+## 6. Próximos Passos
+1. Verificar os parâmetros da Lei de Uso e Ocupação do Solo de Recife.
+2. Contratar sondagem e obter fichas técnicas da RM e da TC.
+3. Confirmar área da cobertura técnica e escopo do teto orçamentário.
+4. Dimensionar ambientes e consolidar quantitativos para a estimativa detalhada.

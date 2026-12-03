@@ -1,0 +1,28 @@
+CT11 - Falha de um especialista
+SAÍDA SIMULADA - NÃO EXECUTADA
+O texto abaixo é um exemplo ilustrativo do formato e do conteúdo esperados, escrito sem executar o workflow nem o modelo.
+Não constitui evidência de execução. Valores numéricos vêm apenas do prompt ou de cálculos simples sobre ele.
+
+============================================================
+ATA DO ORQUESTRADOR (RODADA 1) — SUSTENTABILIDADE AUSENTE
+============================================================
+**Síntese do que cada área definiu:**
+- Arquitetura: setorização do programa informado.
+- Viabilidade: parâmetros urbanísticos a verificar.
+- Estrutura: premissas condicionadas ao programa.
+- Interiores: diretrizes gerais.
+- Orçamento: referência por m², sem composição.
+
+**Conflitos e Cortes Obrigatórios:**
+- Parâmetros urbanísticos não confirmados.
+- Teto orçamentário sem validação.
+
+**Ordens Diretas para a Rodada 2:**
+- Todos: manter premissas e listar pendências.
+
+============================================================
+SEÇÃO 4 DO ESTUDO FINAL
+============================================================
+## 4. Solução Estrutural e Sustentabilidade
+- Concreto armado como solução estrutural, condicionada à sondagem e ao programa.
+- Soluções de energia e água: não detalhadas neste estudo.

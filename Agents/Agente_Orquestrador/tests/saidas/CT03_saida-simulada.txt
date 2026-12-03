@@ -1,0 +1,52 @@
+CT03 - Escopo parcial — centro comunitário de 500 m² (prompt da equipe)
+SAÍDA SIMULADA - NÃO EXECUTADA
+O texto abaixo é um exemplo ilustrativo do formato e do conteúdo esperados, escrito sem executar o workflow nem o modelo.
+Não constitui evidência de execução. Valores numéricos vêm apenas do prompt ou de cálculos simples sobre ele.
+
+============================================================
+ATA DO ORQUESTRADOR (RODADA 1)
+============================================================
+**Síntese do que cada área definiu:**
+- Arquitetura: centro comunitário de 500 m², programa ainda não detalhado.
+- Viabilidade: terreno não informado.
+- Estrutura e Sustentabilidade: premissas dependem do programa e do terreno.
+- Orçamento: R$ 800.000,00 ÷ 500 m² = R$ 1.600/m² (referência, sem composição de custos).
+
+**Conflitos e Cortes Obrigatórios:**
+- Sem base de preços não é possível afirmar se o teto comporta o escopo.
+- Programa e terreno ausentes limitam todas as análises.
+
+**Ordens Diretas para a Rodada 2:**
+- Todos: manter apenas dados do briefing e listar pendências.
+- Orçamentista: indicar claramente o que depende de dados faltantes.
+
+============================================================
+RESPOSTA FINAL NO CHAT (APRESENTADOR FINAL)
+============================================================
+# ESTUDO PRELIMINAR DE PROJETO
+
+## 1. Resumo Executivo e Dados do Projeto
+- Centro comunitário de 500 m² em Recife; orçamento máximo de R$ 800.000,00.
+
+## 2. Viabilidade Urbanística e Implantação
+- Terreno não informado: parâmetros urbanísticos **a verificar**.
+
+## 3. Partido Arquitetônico e Interiores
+- Programa de necessidades não detalhado; partido a definir após o levantamento.
+
+## 4. Solução Estrutural e Sustentabilidade
+- Premissas estruturais e de sustentabilidade dependem do programa e do terreno.
+
+## 5. Estimativa Orçamentária e Adequações
+
+| Item | Situação |
+|---|---|
+| Teto informado | R$ 800.000,00 |
+| Área | 500 m² |
+| Indicador derivado | R$ 1.600/m² (referência, sem composição) |
+| Suficiência do teto | Não verificável sem base de preços |
+
+## 6. Próximos Passos
+1. Informar terreno e programa.
+2. Definir padrão de acabamento.
+3. Validar o orçamento com a Wanda.

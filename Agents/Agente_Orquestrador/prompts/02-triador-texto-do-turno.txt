@@ -1,0 +1,6 @@
+PROMPT: Triador - texto do turno
+NÓ: Organizador de Briefing (Basic LLM Chain)
+OBSERVAÇÃO: Abaixo da linha está o conteúdo do campo, sem o '=' inicial que o n8n usa para marcar expressão.
+------------------------------------------------------------
+MENSAGEM DO CLIENTE:
+{{ $json.chatInput }}

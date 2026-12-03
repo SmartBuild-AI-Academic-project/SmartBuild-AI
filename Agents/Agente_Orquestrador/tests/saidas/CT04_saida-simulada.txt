@@ -1,0 +1,22 @@
+CT04 - Saudação — dados insuficientes
+SAÍDA SIMULADA - NÃO EXECUTADA
+O texto abaixo é um exemplo ilustrativo do formato e do conteúdo esperados, escrito sem executar o workflow nem o modelo.
+Não constitui evidência de execução. Valores numéricos vêm apenas do prompt ou de cálculos simples sobre ele.
+
+============================================================
+TRIADOR (ORGANIZADOR DE BRIEFING)
+============================================================
+PERGUNTAR: Olá! Para iniciar o estudo preliminar, preciso de alguns dados:
+1. Qual é o tipo de edificação?
+2. Onde fica o terreno, ou qual é a área/lista de ambientes pretendida?
+3. Qual é o orçamento máximo?
+4. Há requisitos especiais (energia, água, acessibilidade)?
+
+============================================================
+RESPOSTA NO CHAT (RESPONDER PERGUNTAS)
+============================================================
+=Olá! Para iniciar o estudo preliminar, preciso de alguns dados:
+1. Qual é o tipo de edificação?
+2. Onde fica o terreno, ou qual é a área/lista de ambientes pretendida?
+3. Qual é o orçamento máximo?
+4. Há requisitos especiais (energia, água, acessibilidade)?

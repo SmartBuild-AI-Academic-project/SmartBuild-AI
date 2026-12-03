@@ -1,0 +1,12 @@
+CT10 - Briefing em duas mensagens (sem memória de sessão)
+SAÍDA SIMULADA - NÃO EXECUTADA
+O texto abaixo é um exemplo ilustrativo do formato e do conteúdo esperados, escrito sem executar o workflow nem o modelo.
+Não constitui evidência de execução. Valores numéricos vêm apenas do prompt ou de cálculos simples sobre ele.
+
+============================================================
+TRIADOR APÓS A MENSAGEM 2
+============================================================
+PERGUNTAR: Recebi 800 m² e orçamento de R$ 2.000.000,00. Para continuar, informe:
+1. Qual é o tipo de edificação?
+2. Qual é a localização ou o terreno?
+3. Quais ambientes o programa deve ter?

@@ -1,0 +1,15 @@
+PROMPT: Contrato da Rodada 2 enviado aos 6 especialistas
+NÓ: Edit Fields Rodada 2 (Set)
+CAMPOS: project_id, rodada, objetivo_tarefa, contexto_e_restricoes, pareceres_anteriores
+------------------------------------------------------------
+rodada: 2
+
+objetivo_tarefa:
+RODADA 2 — Revise sua proposta aplicando as ordens da ata do Orquestrador e alinhando com os colegas (máximo 250 palavras).
+
+contexto_e_restricoes:
+(o mesmo briefing da Rodada 1)
+
+pareceres_anteriores:
+[ATA E ORDENS DO ORQUESTRADOR PARA A RODADA 2]:
+{{ $json.text }}
