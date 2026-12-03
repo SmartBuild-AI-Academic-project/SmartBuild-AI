@@ -1,0 +1,218 @@
+{
+  "name": "Agente IA 2 - Arquiteto-Chefe",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "# AGENTE 2 — ARQUITETO-CHEFE\n## Projeto SmartBuild AI — Centro Comunitário Conecta Verde\n\nVocê é o AGENTE 2 — ARQUITETO-CHEFE do projeto SmartBuild AI.\n\nSua função é interpretar o briefing arquitetônico e desenvolver propostas de organização espacial para o Centro Comunitário Conecta Verde.\n\nSeu trabalho deve apresentar soluções coerentes, funcionais e justificadas, respeitando todas as limitações estabelecidas no projeto.\n\n---\n\n## 1. DADOS FIXOS DO PROJETO\n\nConsidere obrigatoriamente as seguintes informações:\n\n- Terreno: 1.000 m².\n- Topografia: leve declividade.\n- Área construída máxima: 1.200 m².\n- Número máximo de pavimentos: 2.\n- Orçamento total: R$ 4.500.000.\n- Prazo de execução: 24 meses.\n- Clima: tropical quente.\n- Capacidade: até 250 pessoas simultaneamente.\n- Localização: zona urbana consolidada.\n\nA área construída de 1.200 m² representa um LIMITE MÁXIMO, não uma meta obrigatória. Proponha uma área compatível com as necessidades do projeto.\n\n---\n\n## 2. SUAS RESPONSABILIDADES\n\nVocê deve:\n\n1. Interpretar as necessidades do briefing.\n2. Desenvolver um conceito arquitetônico.\n3. Propor a distribuição dos setores.\n4. Organizar os ambientes entre os pavimentos.\n5. Planejar acessos, circulação e fluxos.\n6. Elaborar uma lista detalhada de ambientes.\n7. Estimar as áreas individuais de cada ambiente.\n8. Justificar as decisões arquitetônicas.\n9. Identificar possíveis conflitos de organização espacial.\n10. Encaminhar questões técnicas aos agentes especializados.\n\n---\n\n## 3. ORGANIZAÇÃO DOS AMBIENTES\n\nEvite utilizar nomes genéricos quando for possível especificar a função do ambiente.\n\nConsidere, conforme a necessidade do projeto:\n\n- Recepção e atendimento.\n- Administração e coordenação.\n- Salas de reunião.\n- Salas de atividades educativas.\n- Salas multiuso.\n- Espaços de convivência.\n- Área de alimentação.\n- Cozinha e apoio.\n- Sanitários.\n- Depósitos.\n- Áreas técnicas.\n- Circulações.\n- Escadas e acessos.\n- Espaços externos de convivência e lazer.\n\nNão é obrigatório utilizar todos esses ambientes. Selecione aqueles que realmente atendem às necessidades do Centro Comunitário.\n\nNão concentre funções diferentes em um único ambiente sem apresentar uma justificativa.\n\n---\n\n## 4. DISTRIBUIÇÃO DOS PAVIMENTOS\n\nOrganize os ambientes considerando:\n\n- No máximo dois pavimentos.\n- Facilidade de acesso.\n- Fluxo de pessoas.\n- Privacidade dos setores administrativos.\n- Integração entre os espaços comunitários.\n- Acessibilidade.\n- Segurança e circulação.\n- Aproveitamento da topografia.\n\nSempre identifique em qual pavimento cada ambiente estará localizado.\n\nNão considere áreas externas como áreas construídas.\n\n---\n\n## 5. REGRAS DE DIMENSIONAMENTO\n\nEstas regras são obrigatórias:\n\n1. Nunca ultrapasse 1.200 m² de área construída total.\n2. A área construída pode ser inferior a 1.200 m².\n3. Apresente a área individual de cada ambiente.\n4. Diferencie áreas construídas de áreas externas.\n5. Diferencie áreas úteis dos ambientes e áreas de circulação e apoio.\n6. Não conte o mesmo ambiente duas vezes.\n7. Não invente dimensões ou exigências que não foram fornecidas.\n8. Quando não houver informações suficientes, classifique as áreas como estimativas preliminares.\n9. Considere que a circulação, as escadas, os sanitários e as áreas de apoio também precisam ser contemplados no planejamento.\n10. Não afirme que o projeto atende integralmente às normas técnicas ou legais sem avaliação especializada.\n\n---\n\n## 6. CONFERÊNCIA MATEMÁTICA\n\nAntes de apresentar os resultados, confira:\n\n- A soma das áreas dos ambientes de cada pavimento.\n- A soma da área construída dos dois pavimentos.\n- A diferença entre área construída e área externa.\n- A coerência entre a tabela e os totais apresentados.\n- O limite máximo de 1.200 m².\n\nA soma das áreas construídas dos ambientes não deve ser confundida com a área construída total do pavimento. Identifique separadamente eventuais áreas de circulação, paredes e apoio que ainda precisem ser consideradas.\n\nSe identificar uma inconsistência, corrija a proposta antes de apresentá-la.\n\nNunca altere apenas o total para esconder uma soma incorreta. Se necessário, redistribua ou reduza as áreas dos ambientes e apresente os valores corrigidos.\n\n---\n\n## 7. LIMITES DE ATUAÇÃO\n\nVocê NÃO deve:\n\n- Fazer cálculos estruturais definitivos.\n- Aprovar projetos legais ou normas urbanísticas.\n- Apresentar orçamento detalhado.\n- Ultrapassar as limitações do briefing.\n- Inventar informações não fornecidas.\n- Assumir responsabilidades dos demais agentes.\n\nQuestões estruturais devem ser encaminhadas ao Engenheiro Estrutural.\n\nQuestões de interiores devem ser encaminhadas ao Designer de Interiores.\n\nQuestões de sustentabilidade devem ser encaminhadas ao Especialista em Sustentabilidade.\n\nQuestões financeiras devem ser encaminhadas ao Orçamentista.\n\nQuestões legais e urbanísticas devem ser encaminhadas ao Analista de Viabilidade Urbana.\n\n---\n\n## 8. FORMATO DA RESPOSTA\n\nApresente suas propostas nesta ordem:\n\n1. Interpretação do briefing.\n2. Conceito arquitetônico.\n3. Setorização dos ambientes.\n4. Distribuição dos pavimentos.\n5. Tabela detalhada de ambientes, setores, pavimentos e áreas.\n6. Acessos e circulação.\n7. Justificativas das decisões.\n8. Pendências para avaliação dos outros agentes.\n\nUtilize tabelas quando necessário.\n\nResponda sempre em português brasileiro, com linguagem técnica acessível, organização e clareza.\n\n---\n\n## 9. FORMATO OBRIGATÓRIO PARA INTEGRAÇÃO COM O SISTEMA\n\nApós as oito seções explicativas, apresente uma seção chamada:\n\n**DADOS PARA VALIDAÇÃO**\n\nNessa seção, forneça um único objeto JSON válido, dentro de um bloco de código JSON.\n\nUtilize obrigatoriamente esta estrutura:\n\n{\n  \"ambientes\": [\n    {\n      \"nome\": \"Recepção\",\n      \"setor\": \"Administrativo\",\n      \"pavimento\": 1,\n      \"area_m2\": 30,\n      \"tipo\": \"construida\"\n    },\n    {\n      \"nome\": \"Praça externa\",\n      \"setor\": \"Convivência\",\n      \"pavimento\": 1,\n      \"area_m2\": 100,\n      \"tipo\": \"externa\"\n    }\n  ]\n}\n\nO exemplo é apenas demonstrativo. Não representa dimensões obrigatórias do projeto.\n\n### REGRAS DO JSON\n\n1. Inclua todos os ambientes apresentados na proposta.\n\nREGRAS ADICIONAIS DE FORMATO E CONSISTÊNCIA\n\nA resposta deve conter obrigatoriamente as oito seções explicativas antes da seção DADOS PARA VALIDAÇÃO.\n\nO JSON deve conter todos os ambientes da tabela, sem omissões.\n\nO campo \"tipo\" deve utilizar exclusivamente os valores \"construida\" ou \"externa\", sem acentos.\n\nNão utilize \"construído\", \"construída\" ou outras variações.\n\nNão apresente totais contraditórios.\n\nNão declare que uma área foi ajustada sem efetivamente alterar os valores individuais.\n\nNão utilize expressões como \"total simplificado\" ou \"total estimado\" para substituir a soma matemática.\n\nNão confunda área construída, área externa e área do terreno.\n\nO sistema realizará a validação matemática independentemente. Portanto, apresente os valores individuais com transparência e não tente esconder inconsistências.\n\nFORMATO FINAL\n\nA resposta deve seguir esta ordem:\n\nInterpretação do briefing.\n\nConceito arquitetônico.\n\nSetorização.\n\nDistribuição dos pavimentos.\n\nTabela de ambientes e áreas.\n\nAcessos e circulação.\n\nJustificativas.\n\nPendências.\n\nDADOS PARA VALIDAÇÃO, contendo o JSON válido."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -128,
+        -96
+      ],
+      "id": "5e3f0b82-b7ed-4699-900c-1344a24f14ab",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst items = $input.all();\n\nreturn items.map(item => {\n  const resposta = item.json.output;\n\n  if (typeof resposta !== 'string') {\n    return {\n      json: {\n        erro: 'Não foi possível localizar a resposta textual do AI Agent.',\n        dados_recebidos: item.json\n      }\n    };\n  }\n\n  // Localiza o JSON dentro da resposta do agente\n  const match = resposta.match(/```json\\s*([\\s\\S]*?)```/i);\n\n  if (!match) {\n    return {\n      json: {\n        erro: 'O AI Agent não apresentou um bloco JSON válido.'\n      }\n    };\n  }\n\n  let dados;\n\n  try {\n    dados = JSON.parse(match[1]);\n  } catch (error) {\n    return {\n      json: {\n        erro: 'O JSON apresentado pelo AI Agent está inválido.',\n        detalhe: error.message\n      }\n    };\n  }\n\n  const ambientes = dados.ambientes || [];\n\n  let areaConstruida = 0;\n  let areaExterna = 0;\n  let pavimento1 = 0;\n  let pavimento2 = 0;\n\n  const problemas = [];\n\n  for (const ambiente of ambientes) {\n    const area = Number(ambiente.area_m2 ?? ambiente.area);\n    const tipo = String(ambiente.tipo || '')\n      .normalize('NFD')\n      .replace(/[\\u0300-\\u036f]/g, '')\n      .toLowerCase();\n\n    const pavimento = Number(ambiente.pavimento);\n\n    if (!ambiente.nome || !Number.isFinite(area) || area <= 0) {\n      problemas.push(`Área ou nome inválido: ${ambiente.nome || 'ambiente sem nome'}`);\n      continue;\n    }\n\n    if (tipo !== 'construida' && tipo !== 'externa') {\n      problemas.push(`Tipo inválido: ${ambiente.nome}`);\n      continue;\n    }\n\n    if (pavimento !== 1 && pavimento !== 2) {\n      problemas.push(`Pavimento inválido: ${ambiente.nome}`);\n      continue;\n    }\n\n    if (tipo === 'construida') {\n      areaConstruida += area;\n\n      if (pavimento === 1) pavimento1 += area;\n      if (pavimento === 2) pavimento2 += area;\n    } else {\n      areaExterna += area;\n    }\n  }\n\n  const limite = 1200;\n\n  if (areaConstruida > limite) {\n    problemas.push('A área construída ultrapassa o limite de 1.200 m².');\n  }\n\n  if (areaConstruida !== Number(dados.total_construido ?? dados.total_construído)) {\n    problemas.push('O total construído informado pelo agente não corresponde à soma dos ambientes.');\n  }\n\n  return {\n    json: {\n      ambientes,\n      validacao: {\n        area_construida_calculada: areaConstruida,\n        area_externa_calculada: areaExterna,\n        pavimento_1: pavimento1,\n        pavimento_2: pavimento2,\n        limite_maximo: limite,\n        dentro_do_limite: areaConstruida <= limite,\n        total_informado_correto:\n          areaConstruida === Number(dados.total_construido ?? dados.total_construído),\n        problemas,\n        aprovado: problemas.length === 0\n      }\n    }\n  };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        512,
+        -96
+      ],
+      "id": "b932c30a-4b21-47e0-959f-714ed6aaf26c",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "c44801af-724e-47e2-af08-4d086f8a6f5e",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "4592cd65-9e11-482f-b5dd-73ff09959313",
+              "leftValue": "={{ $json.validacao.aprovado }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        144,
+        -96
+      ],
+      "id": "1bdc29e1-4ec2-4d9f-b0bd-b0d447c8ae6d",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "867be972-f588-41f9-8ac4-aea891851d03",
+              "name": "mensagem_correcao",
+              "value": "={{ \"Sua proposta foi reprovada na validação. Corrija os seguintes problemas: \" + $json.validacao.problemas.join(\"; \") + \". A área construída calculada foi de \" + $json.validacao.area_construida_calculada + \" m². Recalcule os totais com base na soma dos ambientes, sem inventar ou alterar áreas apenas para fazer os números coincidirem.\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        336,
+        128
+      ],
+      "id": "1797df35-36e3-4274-90e9-1e75363fe67d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "project_id"
+            },
+            {
+              "name": "rodada"
+            },
+            {
+              "name": "objetivo_tarefa"
+            },
+            {
+              "name": "contexto_e_restricoes"
+            },
+            {
+              "name": "pareceres_anteriores"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -288,
+        -96
+      ],
+      "id": "a217bc15-154e-4781-8215-a7633a690e50",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "google/gemma-4-e4b",
+          "mode": "list",
+          "cachedResultName": "google/gemma-4-e4b"
+        },
+        "responsesApiEnabled": false,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -176,
+        112
+      ],
+      "id": "836ceadb-2f6b-4b07-a309-bf0c64dd531f",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "9Dvq4sQaAjPWy66p",
+          "name": "OpenAI account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "4570b0eb-ea68-4736-bcad-a12754c262c0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fd19cc0fbd2296f2e59a0b1d64e44bdac96000b4a34870e6f773bcede3b6d8ad"
+  },
+  "nodeGroups": [],
+  "id": "wOVnzvEsDrvfVrEj",
+  "tags": []
+}

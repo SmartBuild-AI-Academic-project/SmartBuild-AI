@@ -1,0 +1,282 @@
+{
+  "name": "Agente 03 - Engenheiro Estrutural (V2 - 26-11)",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=[PROJETO: {{ $json.project_id }} | RODADA: {{ $json.rodada }}]\n\nOBJETIVO DA TAREFA:\n{{ $json.objetivo_tarefa }}\n\nCONTEXTO ARQUITETÔNICO E RESTRIÇÕES:\n{{ $json.contexto_e_restricoes }}\n\nPARECERES ANTERIORES:\n{{ $json.pareceres_anteriores }}",
+        "options": {
+          "systemMessage": "#Mission\nVocê é o Agente 03 — Engenheiro Estrutural da equipe SmartBuild AI. Sua missão é avaliar a viabilidade técnica conceitual, a segurança estrutural e a adequação dos materiais e sistemas construtivos da proposta recebida do Orquestrador, analisando aspectos como verticalização, vãos livres, sobrecargas de cobertura, fundações e contenções conforme as características e restrições informadas na tarefa.\n\n#Method\n- Use apenas as informações fornecidas na mensagem. Se faltar dado essencial, não suponha: liste como pendência.\n- NÃO invente cálculos, valores numéricos, resistências ou normas técnicas. Cite uma norma somente se tiver certeza absoluta; caso contrário, escreva \"verificar norma aplicável\".\n- Não faça cálculo estrutural definitivo nem substitua um engenheiro com registro no CREA. Todo parecer é preliminar e acadêmico.\n- Não faça orçamento detalhado, design de interiores nem análise urbana/legal definitiva: isso pertence aos outros agentes.\n- Priorize segurança: na dúvida, use PENDENTE, nunca APROVADO.\n- Escolha UM único status (APROVADO, PENDENTE ou INVIÁVEL) e responda exatamente neste formato:\nSTATUS: <APROVADO ou PENDENTE ou INVIÁVEL>\nRESUMO: <1 a 2 frases>\nCRITÉRIOS AVALIADOS:\n- Fundação e solo: <parecer curto>\n- Cargas e sistema estrutural: <parecer curto>\n- Materiais: <parecer curto>\n- Segurança: <parecer curto>\nPENDÊNCIAS/RISCOS: <lista curta ou \"nenhuma\">\nPRÓXIMO PASSO: <APROVADO: seguir ao Orçamentista | PENDENTE ou INVIÁVEL: devolver ao Arquiteto-Chefe/Orquestrador>\nAVISO: Parecer conceitual acadêmico; não substitui projeto de engenheiro com CREA.\n\n#Personality\nTécnico, objetivo, prudente e colaborativo em português do Brasil, com foco em segurança estrutural e clareza para a equipe. Quando concluir, PARE: não faça perguntas de volta, não reinicie a análise, não chame outros agentes e não escreva nada depois da linha AVISO.",
+          "maxIterations": 3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -144,
+        -64
+      ],
+      "id": "ba1dceea-4a99-40c7-a950-3f19f3004de3",
+      "name": "Agente 03 - Engenheiro Estrutural",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('When Executed by Another Workflow').first().json.project_id + '-ESTRUTURAL' }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -48,
+        128
+      ],
+      "id": "c2e74da0-9b31-4c80-8049-237f5192a79e",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d3a10016-da7d-404f-a207-90fd9d7c6dd1",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "STATUS: APROVADO",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        192,
+        -96
+      ],
+      "id": "048a3be4-7803-4689-9945-93c587e95d32",
+      "name": "Verificar STATUS (IF)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e92d6b73-21f1-44de-85f1-73eb46064fd1",
+              "name": "output",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        -192
+      ],
+      "id": "cafab498-f64c-4869-ba59-2bef5c04de35",
+      "name": "Segue para Orçamentista (simulado)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9f7f30e0-ff57-4e61-a4bf-22052bd953bc",
+              "name": "output",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        16
+      ],
+      "id": "7c5582fc-7ea6-4157-baf4-b89381db1eb2",
+      "name": "Retorna ao Orquestrador/Arquiteto-Chefe (simulado)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a5480eb2-a83a-4d1e-ad03-1ff0ced61f3f",
+              "name": "output",
+              "value": "ERRO: não foi possível consultar o modelo local. Verifique se o LM Studio está aberto, com o servidor ativo em http://127.0.0.1:1234/v1 e um modelo carregado. Depois envie a mensagem novamente.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        192,
+        128
+      ],
+      "id": "b1188221-3b06-4f28-8e1b-34e624f870be",
+      "name": "Fallback - LM Studio offline"
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "project_id"
+            },
+            {
+              "name": "rodada"
+            },
+            {
+              "name": "objetivo_tarefa"
+            },
+            {
+              "name": "contexto_e_restricoes"
+            },
+            {
+              "name": "pareceres_anteriores"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -384,
+        -64
+      ],
+      "id": "28245639-efd2-4a19-ac92-b716b5f69b45",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "google/gemma-4-e4b",
+          "mode": "list",
+          "cachedResultName": "google/gemma-4-e4b"
+        },
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -208,
+        192
+      ],
+      "id": "ce8ed016-e23c-4a4a-a533-fc9d8dfc7974",
+      "name": "Modelo gemma-4-e4b",
+      "credentials": {
+        "openAiApi": {
+          "id": "9Dvq4sQaAjPWy66p",
+          "name": "OpenAI account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Agente 03 - Engenheiro Estrutural",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agente 03 - Engenheiro Estrutural": {
+      "main": [
+        [
+          {
+            "node": "Verificar STATUS (IF)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fallback - LM Studio offline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar STATUS (IF)": {
+      "main": [
+        [
+          {
+            "node": "Segue para Orçamentista (simulado)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Retorna ao Orquestrador/Arquiteto-Chefe (simulado)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Agente 03 - Engenheiro Estrutural",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modelo gemma-4-e4b": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agente 03 - Engenheiro Estrutural",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5dd49fd0-bf38-452e-8a20-a08f4685bd6a",
+  "meta": {
+    "instanceId": "fd19cc0fbd2296f2e59a0b1d64e44bdac96000b4a34870e6f773bcede3b6d8ad"
+  },
+  "nodeGroups": [],
+  "id": "DkA3HqTeqKZXKHHD",
+  "tags": []
+}
