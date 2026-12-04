@@ -182,10 +182,10 @@ cd smartbuild-agents
 | Desenvolvimento dos agentes | Concluída |
 | Testes individuais | Concluída |
 | Documentação | Concluída |
-| Integração entre agentes | Em desenvolvimento |
-| Testes de comunicação distribuída | Pendente |
-| Validação do sistema completo | Pendente |
-| Apresentação final | Pendente |
+| Integração entre agentes | Concluída |
+| Testes de comunicação distribuída | Concluída |
+| Validação do sistema completo | Concluída |
+| Apresentação final | Concluída |
 
 *Atualize os status conforme o andamento real da equipe.*
 
